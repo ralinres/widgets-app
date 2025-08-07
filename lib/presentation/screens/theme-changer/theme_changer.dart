@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:widgets_app/config/theme/app_theme.dart';
 import 'package:widgets_app/presentation/providers/theme_provider.dart';
 
 class ThemeChanger extends ConsumerWidget {
@@ -11,7 +10,8 @@ class ThemeChanger extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     
-    final isDarkMode = ref.watch(isDarkModeProvider);
+    final isDarkMode = ref.watch(themeNotifierProvider).isDarkMode;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Theme Changer Screen'),
@@ -23,7 +23,9 @@ class ThemeChanger extends ConsumerWidget {
                   : Icons.light_mode_outlined,
             ),
             onPressed: () {
-              ref.read(isDarkModeProvider.notifier).update((state) => !state);
+              //ref.read(isDarkModeProvider.notifier).update((state) => !state);
+
+              ref.read(themeNotifierProvider.notifier).toggleDarkMode();
             },
           ),
         ],
@@ -41,7 +43,7 @@ class _ThemeChangerView extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     
     final List<Color> colorsList = ref.watch(colorListProvider);
-    final int selectedColor = ref.watch(selectedColorProvider);
+    final int selectedColor = ref.watch(themeNotifierProvider).selectedColor;
 
     return ListView.builder(
        itemCount: colorsList.length,
@@ -55,7 +57,8 @@ class _ThemeChangerView extends ConsumerWidget {
              value: index, 
              groupValue: selectedColor, 
              onChanged: (value) {
-               ref.read(selectedColorProvider.notifier).state = index;
+               //ref.read(selectedColorProvider.notifier).state = index;
+               ref.read(themeNotifierProvider.notifier).changeColorIndex(index);
              },
          );
        },

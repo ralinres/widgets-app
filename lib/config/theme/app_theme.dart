@@ -13,14 +13,17 @@ const colorsList = <Color>[
 class AppTheme {
   
   final int selectedColor;
+  final bool isDarkMode;
 
   AppTheme({
+     this.isDarkMode = false,
      this.selectedColor = 0
   }):assert( selectedColor >= 0, 'Selected Color must be grather than 0'),
      assert( selectedColor < colorsList.length, 'Selected Color must be less than ${colorsList.length}');
 
   ThemeData getTheme() => ThemeData(
     useMaterial3: true,
+    brightness: (isDarkMode)? Brightness.dark : Brightness.light,
     colorSchemeSeed: colorsList[selectedColor],
     appBarTheme: AppBarTheme(
        centerTitle: false

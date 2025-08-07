@@ -15,7 +15,7 @@ class _InfiniteScrollScreenState extends State<InfiniteScrollScreen> {
   List<int> imagesIds = [1, 2, 3, 4, 5];
   bool isLoading = false;
   bool isMounted = true;
-  final ScrollController scrollController = new ScrollController();
+  final ScrollController scrollController = ScrollController();
 
   void addFiveImages() {
     final lastId = imagesIds.last;

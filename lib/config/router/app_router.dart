@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
+import 'package:widgets_app/presentation/screens/counter/counter_screen.dart';
 import 'package:widgets_app/presentation/screens/screens.dart';
+import 'package:widgets_app/presentation/screens/theme-changer/theme_changer.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -48,6 +50,16 @@ final appRouter = GoRouter(
       path: '/infinite-scroll',
       name: InfiniteScrollScreen.name,
       builder: (context, state) => InfiniteScrollScreen(),
+    ),
+    GoRoute(
+      path: '/counter',
+      name: CounterScreen.name,
+      builder: (context, state) => CounterScreen(),
+    ),
+    GoRoute(
+      path: '/theme-changer',
+      name: ThemeChanger.name,
+      builder: (context, state) => ThemeChanger(),
     ),
   ],
 );

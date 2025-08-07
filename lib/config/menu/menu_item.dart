@@ -24,5 +24,7 @@ const appMenuItems = <MenuItem>[
    MenuItem(title: 'UIControls',subtitle: 'Generals and controllers', link: '/ui-controls',icon: Icons.car_rental_outlined),
    MenuItem(title: 'Tutorial',subtitle: 'Generals and controllers', link: '/tutorial',icon: Icons.info_outline),
    MenuItem(title: 'Infinite Scroll',subtitle: 'Generals and controllers', link: '/infinite-scroll',icon: Icons.list_alt_outlined),
+   MenuItem(title: 'Counter Screen',subtitle: 'Generals and controllers', link: '/counter',icon: Icons.plus_one_outlined),
+   MenuItem(title: 'Theme Changer Screen',subtitle: 'Generals and controllers', link: '/theme-changer',icon: Icons.theater_comedy),
 ];
 
